@@ -1,5 +1,6 @@
 package com.nocteln.app
 
+import android.content.Intent
 import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -10,10 +11,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.nocteln.app.service.FocusService
 import com.nocteln.app.service.getForegroundApp
+import com.nocteln.app.service.hasUsageAccess
 import com.nocteln.app.ui.navigation.AppNavHost
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -27,21 +31,11 @@ fun PlantFocusApp(
     val context = LocalContext.current
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val mainApplication = context.applicationContext as MainApplication
-    val blockedAppsRepository = mainApplication.blockedAppsRepository
 
     LaunchedEffect(Unit) {
-        var currentForegroundApp: String = ""
-        while (true)
-        {
-            val forApp: String = getForegroundApp(context) ?: ""
-            if (forApp != "")
-                currentForegroundApp = forApp
-
-            val isBlocked = currentForegroundApp in blockedAppsRepository.apps.first()
-            Log.d("TEST", "$currentForegroundApp = $isBlocked")
-            delay(1000)
-        }
+        val intent = Intent(context, FocusService::class.java)
+        if (hasUsageAccess(context))
+            ContextCompat.startForegroundService(context, intent)
     }
 
     Scaffold(

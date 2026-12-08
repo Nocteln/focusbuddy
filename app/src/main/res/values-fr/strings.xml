@@ -80,4 +80,8 @@
     <string name="settings_permission_enabled">Activé</string>
     <string name="settings_permission_enable">Activer</string>
     <string name="settings_privacy_note">Toutes tes données restent sur ce téléphone.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_monitoring_name">Surveillance de la concentration</string>
+    <string name="notification_channel_monitoring_description">Affichée pendant que FocusBuddy surveille les applis distrayantes</string>
 </resources>

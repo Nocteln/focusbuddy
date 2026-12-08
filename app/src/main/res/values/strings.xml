@@ -76,4 +76,8 @@
     <string name="settings_permission_enabled">Enabled</string>
     <string name="settings_permission_enable">Enable</string>
     <string name="settings_privacy_note">All your data stays on this phone.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_monitoring_name">Focus monitoring</string>
+    <string name="notification_channel_monitoring_description">Shown while FocusBuddy watches for distracting apps</string>
 </resources>
