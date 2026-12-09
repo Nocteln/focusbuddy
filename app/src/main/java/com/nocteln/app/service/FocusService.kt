@@ -2,15 +2,19 @@ package com.nocteln.app.service
 
 import android.app.Service
 import android.content.Intent
+import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.nocteln.app.MainApplication
 import com.nocteln.app.NOTIFICATION_CHANNEL_ID
 import com.nocteln.app.R
+import com.nocteln.app.ui.friction.EXTRA_BLOCKED_PACKAGE
+import com.nocteln.app.ui.friction.FrictionActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -45,16 +49,26 @@ class FocusService: Service() {
                 val mainApplication = application as MainApplication
                 val blockedAppsRepository = mainApplication.blockedAppsRepository
                 var currentForegroundApp = ""
+                var previousForegroundApp = ""
 
                 while (true) {
                     val forApp: String = getForegroundApp(context = applicationContext) ?: ""
-                    if (forApp != "")
+                    if (forApp != "")0
                         currentForegroundApp = forApp
 
                     val isBlocked = currentForegroundApp in blockedAppsRepository.apps.first()
                     Log.d("TEST", "$currentForegroundApp = $isBlocked")
-                    delay(1000)
 
+                    if (isBlocked && previousForegroundApp != currentForegroundApp) {
+                        startActivity(Intent(this@FocusService, FrictionActivity::class.java).apply {
+                            addFlags(FLAG_ACTIVITY_NEW_TASK)
+                            putExtra(EXTRA_BLOCKED_PACKAGE, currentForegroundApp)
+                        })
+                    }
+
+                    previousForegroundApp = currentForegroundApp
+
+                    delay(1000)
                 }
             }
         }

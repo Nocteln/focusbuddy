@@ -6,11 +6,16 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.nocteln.app.MainApplication
 import com.nocteln.app.ui.home.HomeViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import com.nocteln.app.ui.friction.FrictionViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer {
             HomeViewModel(mainApplication().buddyRepository)
+        }
+
+        initializer {
+            FrictionViewModel(mainApplication().buddyRepository)
         }
     }
 }
