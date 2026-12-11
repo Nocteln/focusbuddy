@@ -6,6 +6,7 @@ import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationCompat
@@ -14,6 +15,9 @@ import com.nocteln.app.MainApplication
 import com.nocteln.app.NOTIFICATION_CHANNEL_ID
 import com.nocteln.app.R
 import com.nocteln.app.data.apps.GraceRepository
+import com.nocteln.app.data.buddy.BuddyRepository
+import com.nocteln.app.data.buddy.HEALTH_LOSS_AMOUNT_WHILE_IN_APP
+import com.nocteln.app.data.buddy.HEALTH_LOSS_INTERVAL_WHILE_IN_APP
 import com.nocteln.app.ui.friction.EXTRA_BLOCKED_PACKAGE
 import com.nocteln.app.ui.friction.FrictionActivity
 import kotlinx.coroutines.CoroutineScope
@@ -27,9 +31,11 @@ import kotlinx.coroutines.launch
 
 const val NOTIFICATION_ID = 67
 
+
 class FocusService: Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var detectionJob: Job? = null
+
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notif = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
@@ -50,8 +56,13 @@ class FocusService: Service() {
                 val mainApplication = application as MainApplication
                 val blockedAppsRepository = mainApplication.blockedAppsRepository
                 val graceRepository: GraceRepository = mainApplication.graceRepository
+                val buddyRepository: BuddyRepository = mainApplication.buddyRepository
                 var currentForegroundApp = ""
                 var previousForegroundApp = ""
+
+                val powerManager: PowerManager = getSystemService(PowerManager::class.java)
+
+                var secInApp = 0
 
                 while (true) {
                     val forApp: String = getForegroundApp(context = applicationContext) ?: ""
@@ -66,6 +77,15 @@ class FocusService: Service() {
                             addFlags(FLAG_ACTIVITY_NEW_TASK)
                             putExtra(EXTRA_BLOCKED_PACKAGE, currentForegroundApp)
                         })
+                    }
+
+                    if (isBlocked && powerManager.isInteractive)
+                        secInApp++
+
+                    if (secInApp >= HEALTH_LOSS_INTERVAL_WHILE_IN_APP)
+                    {
+                        secInApp = 0
+                        buddyRepository.changeHealth(-HEALTH_LOSS_AMOUNT_WHILE_IN_APP)
                     }
 
                     previousForegroundApp = currentForegroundApp

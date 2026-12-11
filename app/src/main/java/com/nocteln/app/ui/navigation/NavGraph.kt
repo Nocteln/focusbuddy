@@ -76,7 +76,7 @@ fun AppNavHost(
         {
             SettingsScreen(
                 viewModel = settingsViewModel,
-                onBack = {navController.navigate(NavScreens.Home.name)}
+                onBack = {navController.popBackStack()}
             )
         }
 
