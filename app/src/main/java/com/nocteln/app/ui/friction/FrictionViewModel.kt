@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-const val FRICTION_CONTINUE_PENALTY = 5
+const val FRICTION_CONTINUE_PENALTY = 1
 
 class FrictionViewModel(
     private val buddyRepository: BuddyRepository,
@@ -24,11 +24,13 @@ class FrictionViewModel(
 
     init {
         viewModelScope.launch {
-            val timeBlocked = buddyRepository.buddy.first().getFrictionTimeFromHealth()
+            val buddy = buddyRepository.buddy.first()
+            val timeBlocked = buddy.getFrictionTimeFromHealth()
             _uiState.update { cur ->
                 cur.copy(
                     totalSeconds = timeBlocked,
-                    remainingSeconds = timeBlocked
+                    remainingSeconds = timeBlocked,
+                    buddyHealth = buddy.health
                 )
             }
 

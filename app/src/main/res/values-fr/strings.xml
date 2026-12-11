@@ -81,6 +81,16 @@
     <string name="settings_permission_enable">Activer</string>
     <string name="settings_privacy_note">Toutes tes données restent sur ce téléphone.</string>
 
+    <!-- Friction screen -->
+    <string name="friction_unknown_app">cette app</string>
+    <string name="friction_opening">Tu ouvres %1$s</string>
+    <string name="friction_title">Tu en as vraiment envie ?</string>
+    <string name="friction_mood_wait">Humeur %1$d %% · attente %2$d s</string>
+    <string name="friction_back">Retour</string>
+    <string name="friction_continue_to">Continuer vers %1$s</string>
+    <string name="friction_continue_in">Continuer vers %1$s dans %2$d s</string>
+    <string name="friction_footnote">Continuer coûte un peu de santé à ton buddy. Pas de nouvel écran pendant 5 min ensuite.</string>
+
     <!-- Notifications -->
     <string name="notification_channel_monitoring_name">Surveillance de la concentration</string>
     <string name="notification_channel_monitoring_description">Affichée pendant que FocusBuddy surveille les applis distrayantes</string>
