@@ -24,6 +24,7 @@ import com.nocteln.app.ui.home.EndSessionScreen
 import com.nocteln.app.ui.home.HomeScreen
 import com.nocteln.app.ui.home.HomeViewModel
 import com.nocteln.app.ui.settings.SettingsScreen
+import com.nocteln.app.ui.settings.SettingsViewModel
 import com.nocteln.app.ui.shop.ShopScreen
 import com.nocteln.app.ui.stats.StatsScreen
 import kotlin.math.min
@@ -45,6 +46,7 @@ fun AppNavHost(
     modifier: Modifier = Modifier
 ) {
     val sessionViewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
+    val settingsViewModel: SettingsViewModel = viewModel(factory = AppViewModelProvider.Factory)
 
     NavHost(
         navController = navController,
@@ -73,6 +75,7 @@ fun AppNavHost(
         composable (route = NavScreens.Settings.name)
         {
             SettingsScreen(
+                viewModel = settingsViewModel,
                 onBack = {navController.navigate(NavScreens.Home.name)}
             )
         }

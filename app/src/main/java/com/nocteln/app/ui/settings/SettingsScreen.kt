@@ -1,5 +1,6 @@
 package com.nocteln.app.ui.settings
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,20 +22,24 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -46,21 +51,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.nocteln.app.R
+import com.nocteln.app.data.buddy.Buddy
+import com.nocteln.app.data.buddy.BuddyRepository
+import com.nocteln.app.data.buddy.MAX_BUDDY_HEALTH
 import com.nocteln.app.service.hasOverlayPermission
 import com.nocteln.app.service.hasUsageAccess
 import com.nocteln.app.service.openOverlaySettings
 import com.nocteln.app.service.openUsageAccessSettings
+import com.nocteln.app.ui.friction.FrictionViewModel
 import com.nocteln.app.ui.home.DEFAULT_STARTING_MINUTES
+import com.nocteln.app.ui.home.HomeViewModel
 import com.nocteln.app.ui.theme.PlantFocusTheme
 
 @Composable
 fun SettingsScreen(
+    viewModel: SettingsViewModel,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     distractingAppsCount: Int = 3,                    // TODO: real value from DistractingAppsRepository (step 4c)
     defaultSessionMinutes: Int = DEFAULT_STARTING_MINUTES // TODO: real value once it is saved
 ) {
     val context = LocalContext.current
+
+    val buddy by viewModel.buddy.collectAsState()
 
     var usageGranted by remember { mutableStateOf(hasUsageAccess(context)) }
     var overlayGranted by remember { mutableStateOf(hasOverlayPermission(context)) }
@@ -85,6 +98,7 @@ fun SettingsScreen(
         dailyReminder = dailyReminder,
         usageGranted = usageGranted,
         overlayGranted = overlayGranted,
+        buddyHealth = buddy.health,
         onBack = onBack,
         onOpenDistractingApps = { /* TODO: screen at step 4c */ },
         onOpenDefaultDuration = { /* TODO */ },
@@ -93,6 +107,7 @@ fun SettingsScreen(
         onDailyReminderChange = { dailyReminder = it },
         onEnableUsageAccess = { openUsageAccessSettings(context) },
         onEnableOverlay = { openOverlaySettings(context) },
+        onChangeHealth = { delta: Int -> viewModel.changeHealth(delta)},
         modifier = modifier
     )
 }
@@ -106,6 +121,7 @@ fun SettingsContent(
     dailyReminder: Boolean,
     usageGranted: Boolean,
     overlayGranted: Boolean,
+    buddyHealth: Int,
     onBack: () -> Unit,
     onOpenDistractingApps: () -> Unit,
     onOpenDefaultDuration: () -> Unit,
@@ -114,6 +130,7 @@ fun SettingsContent(
     onDailyReminderChange: (Boolean) -> Unit,
     onEnableUsageAccess: () -> Unit,
     onEnableOverlay: () -> Unit,
+    onChangeHealth: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -188,6 +205,15 @@ fun SettingsContent(
                 .fillMaxWidth()
                 .padding(top = 20.dp)
         )
+
+        SectionTitle("Admin settings")
+        SettingsCard {
+            AdminSettings(
+                onChangeHealth = onChangeHealth,
+                buddyHealth = buddyHealth,
+                modifier = Modifier
+            )
+        }
     }
 }
 
@@ -354,6 +380,79 @@ private fun PermissionRow(
     }
 }
 
+@Composable
+fun AdminSettings(
+    buddyHealth: Int,
+    onChangeHealth: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    // Smoothly animates the bar when the health changes
+    val progress by animateFloatAsState(
+        targetValue = buddyHealth / MAX_BUDDY_HEALTH.toFloat(),
+        label = "healthProgress"
+    )
+    // Red when the buddy is in danger, green otherwise
+    val barColor = if (buddyHealth < 30) MaterialTheme.colorScheme.error
+    else MaterialTheme.colorScheme.primary
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        // Title + value on the same line
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "Buddy health",
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = "$buddyHealth / $MAX_BUDDY_HEALTH",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = barColor
+            )
+        }
+
+        LinearProgressIndicator(
+            progress = { progress },
+            color = barColor,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+            strokeCap = StrokeCap.Round,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+        )
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(-25, -5, 5, 25).forEach { amount ->
+                val label = if (amount > 0) "+$amount" else "$amount"
+
+                if (amount < 0) {
+                    // Remove health: softer button
+                    FilledTonalButton(
+                        onClick = { onChangeHealth(amount) },
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(0.dp),
+                        modifier = Modifier.weight(1f)
+                    ) { Text(label, fontWeight = FontWeight.SemiBold) }
+                } else {
+                    // Add health: main button
+                    Button(
+                        onClick = { onChangeHealth(amount) },
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(0.dp),
+                        modifier = Modifier.weight(1f)
+                    ) { Text(label, fontWeight = FontWeight.SemiBold) }
+                }
+            }
+        }
+    }
+}
+
 @Preview(showBackground = true, heightDp = 844)
 @Composable
 private fun SettingsMissingPermissionPreview() {
@@ -367,6 +466,7 @@ private fun SettingsMissingPermissionPreview() {
                 dailyReminder = false,
                 usageGranted = true,
                 overlayGranted = false,
+                buddyHealth = 50,
                 onBack = {},
                 onOpenDistractingApps = {},
                 onOpenDefaultDuration = {},
@@ -374,7 +474,8 @@ private fun SettingsMissingPermissionPreview() {
                 onVibrateOnDangerChange = {},
                 onDailyReminderChange = {},
                 onEnableUsageAccess = {},
-                onEnableOverlay = {}
+                onEnableOverlay = {},
+                onChangeHealth = {}
             )
         }
     }
