@@ -13,6 +13,7 @@ import androidx.core.app.ServiceCompat
 import com.nocteln.app.MainApplication
 import com.nocteln.app.NOTIFICATION_CHANNEL_ID
 import com.nocteln.app.R
+import com.nocteln.app.data.apps.GraceRepository
 import com.nocteln.app.ui.friction.EXTRA_BLOCKED_PACKAGE
 import com.nocteln.app.ui.friction.FrictionActivity
 import kotlinx.coroutines.CoroutineScope
@@ -48,18 +49,19 @@ class FocusService: Service() {
             detectionJob = scope.launch {
                 val mainApplication = application as MainApplication
                 val blockedAppsRepository = mainApplication.blockedAppsRepository
+                val graceRepository: GraceRepository = mainApplication.graceRepository
                 var currentForegroundApp = ""
                 var previousForegroundApp = ""
 
                 while (true) {
                     val forApp: String = getForegroundApp(context = applicationContext) ?: ""
-                    if (forApp != "")0
+                    if (forApp != "")
                         currentForegroundApp = forApp
 
                     val isBlocked = currentForegroundApp in blockedAppsRepository.apps.first()
                     Log.d("TEST", "$currentForegroundApp = $isBlocked")
 
-                    if (isBlocked && previousForegroundApp != currentForegroundApp) {
+                    if (isBlocked && !graceRepository.isInGracePeriod() && previousForegroundApp != currentForegroundApp) {
                         startActivity(Intent(this@FocusService, FrictionActivity::class.java).apply {
                             addFlags(FLAG_ACTIVITY_NEW_TASK)
                             putExtra(EXTRA_BLOCKED_PACKAGE, currentForegroundApp)

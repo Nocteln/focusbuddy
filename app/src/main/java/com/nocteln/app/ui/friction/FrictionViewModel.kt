@@ -2,6 +2,7 @@ package com.nocteln.app.ui.friction
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nocteln.app.data.apps.GraceRepository
 import com.nocteln.app.data.buddy.BuddyRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +15,8 @@ import kotlinx.coroutines.launch
 const val FRICTION_CONTINUE_PENALTY = 5
 
 class FrictionViewModel(
-    private val buddyRepository: BuddyRepository
+    private val buddyRepository: BuddyRepository,
+    private val graceRepository: GraceRepository
 ): ViewModel() {
 
     private val _uiState = MutableStateFlow(FrictionUiState())
@@ -50,6 +52,7 @@ class FrictionViewModel(
 
     suspend fun applyContinuePenalty() {
         buddyRepository.changeHealth(-FRICTION_CONTINUE_PENALTY)
+        graceRepository.startGracePeriod()
     }
 
 }

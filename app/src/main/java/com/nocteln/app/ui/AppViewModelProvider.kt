@@ -15,7 +15,7 @@ object AppViewModelProvider {
         }
 
         initializer {
-            FrictionViewModel(mainApplication().buddyRepository)
+            FrictionViewModel(mainApplication().buddyRepository, mainApplication().graceRepository)
         }
     }
 }
