@@ -14,10 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import com.nocteln.app.R
 import com.nocteln.app.ui.AppViewModelProvider
 import com.nocteln.app.ui.home.EndSessionScreen
@@ -29,7 +27,6 @@ import com.nocteln.app.ui.settings.blockedapps.BlockedAppsScreen
 import com.nocteln.app.ui.settings.blockedapps.BlockedAppsViewModel
 import com.nocteln.app.ui.shop.ShopScreen
 import com.nocteln.app.ui.stats.StatsScreen
-import kotlin.math.min
 
 
 enum class NavScreens(@StringRes val label: Int, val icon: ImageVector?)

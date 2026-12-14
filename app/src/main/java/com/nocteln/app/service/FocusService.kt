@@ -8,7 +8,6 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.nocteln.app.MainApplication
@@ -40,8 +39,8 @@ class FocusService: Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notif = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("FocusBuddy is watching")
-            .setContentText("Your buddy keeps an eye on distracting apps")
+            .setContentTitle(getString(R.string.notification_monitoring_title))
+            .setContentText(getString(R.string.notification_monitoring_text))
             .setOngoing(true)
         ServiceCompat.startForeground(
             this,

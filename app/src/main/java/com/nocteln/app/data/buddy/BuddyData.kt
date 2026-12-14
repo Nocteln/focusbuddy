@@ -1,7 +1,6 @@
 package com.nocteln.app.data.buddy
 
 import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 
 const val MAX_BUDDY_HEALTH: Int = 100

@@ -12,27 +12,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,15 +49,12 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nocteln.app.R
 import com.nocteln.app.data.buddy.Buddy
-import com.nocteln.app.data.buddy.BuddyRepository
 import com.nocteln.app.data.buddy.MAX_BUDDY_HEALTH
 import com.nocteln.app.service.hasOverlayPermission
 import com.nocteln.app.service.hasUsageAccess
 import com.nocteln.app.service.openOverlaySettings
 import com.nocteln.app.service.openUsageAccessSettings
-import com.nocteln.app.ui.friction.FrictionViewModel
 import com.nocteln.app.ui.home.DEFAULT_STARTING_MINUTES
-import com.nocteln.app.ui.home.HomeViewModel
 import com.nocteln.app.ui.theme.PlantFocusTheme
 import com.nocteln.app.ui.components.SettingsTopBar
 
@@ -209,7 +202,7 @@ fun SettingsContent(
                 .padding(top = 20.dp)
         )
 
-        SectionTitle("Admin settings")
+        SectionTitle(stringResource(R.string.settings_section_admin))
         SettingsCard {
             AdminSettings(
                 onChangeHealth = onChangeHealth,
@@ -389,13 +382,13 @@ fun AdminSettings(
         // Title + value on the same line
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Buddy health",
+                text = stringResource(R.string.settings_admin_buddy_health),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = "$buddyHealth / $MAX_BUDDY_HEALTH",
+                text = stringResource(R.string.settings_admin_health_value, buddyHealth, MAX_BUDDY_HEALTH),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = barColor

@@ -40,7 +40,7 @@ class FrictionActivity : ComponentActivity() {
 
     /** Turns "com.zhiliaoapp.musically" into "TikTok". Needs the <queries> block in the manifest. */
     private fun appLabel(packageName: String?): String {
-        if (packageName == null) return "unknown"
+        if (packageName == null) return getString(R.string.friction_unknown_app)
         return try {
             val info = packageManager.getApplicationInfo(packageName, 0)
             packageManager.getApplicationLabel(info).toString()

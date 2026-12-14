@@ -3,7 +3,6 @@ package com.nocteln.app.service
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
-import kotlin.time.Duration.Companion.seconds
 
     fun getForegroundApp(context: Context): String? {
         val usageService = context.getSystemService(UsageStatsManager::class.java);

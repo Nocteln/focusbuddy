@@ -81,6 +81,15 @@
     <string name="settings_permission_enable">Activer</string>
     <string name="settings_privacy_note">Toutes tes données restent sur ce téléphone.</string>
 
+    <!-- Admin settings (debug) -->
+    <string name="settings_section_admin">Paramètres admin</string>
+    <string name="settings_admin_buddy_health">Santé du buddy</string>
+    <string name="settings_admin_health_value">%1$d / %2$d</string>
+
+    <!-- Blocked apps -->
+    <string name="blocked_apps_title">Apps distrayantes</string>
+    <string name="blocked_apps_subtitle">Choisis les apps à bloquer</string>
+
     <!-- Friction screen -->
     <string name="friction_unknown_app">cette app</string>
     <string name="friction_opening">Tu ouvres %1$s</string>
@@ -94,4 +103,6 @@
     <!-- Notifications -->
     <string name="notification_channel_monitoring_name">Surveillance de la concentration</string>
     <string name="notification_channel_monitoring_description">Affichée pendant que FocusBuddy surveille les applis distrayantes</string>
+    <string name="notification_monitoring_title">FocusBuddy veille</string>
+    <string name="notification_monitoring_text">Ton buddy garde un œil sur les applis distrayantes</string>
 </resources>

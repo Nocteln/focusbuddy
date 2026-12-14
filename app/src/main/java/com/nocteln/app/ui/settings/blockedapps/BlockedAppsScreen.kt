@@ -13,7 +13,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nocteln.app.R
 import com.nocteln.app.data.apps.InstalledApp
 import com.nocteln.app.ui.components.SettingsTopBar
 import androidx.compose.foundation.lazy.items
@@ -52,8 +54,8 @@ fun BlockedAppsContent(
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        SettingsTopBar(onBack = onBack, title = "Distracting apps")
-        Text("Select blocked apps")
+        SettingsTopBar(onBack = onBack, title = stringResource(R.string.blocked_apps_title))
+        Text(stringResource(R.string.blocked_apps_subtitle))
         if (isLoading)
             Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -82,7 +84,7 @@ private fun BlockedAppRow(
         value = isBlocked,
         onValueChange = { onToggle(it) },
         role = Role.Checkbox
-    ).fillMaxWidth().heightIn(min = 56.dp).padding(16.dp),
+    ).fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label,

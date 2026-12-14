@@ -5,8 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.nocteln.app.data.apps.BlockedAppsRepository
 import com.nocteln.app.data.buddy.Buddy
 import com.nocteln.app.data.buddy.BuddyRepository
-import com.nocteln.app.ui.settings.blockedapps.BlockedAppsViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
