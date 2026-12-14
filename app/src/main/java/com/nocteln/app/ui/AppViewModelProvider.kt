@@ -21,7 +21,7 @@ object AppViewModelProvider {
         }
 
         initializer {
-            SettingsViewModel(mainApplication().buddyRepository)
+            SettingsViewModel(mainApplication().buddyRepository, mainApplication().blockedAppsRepository)
         }
 
         initializer {

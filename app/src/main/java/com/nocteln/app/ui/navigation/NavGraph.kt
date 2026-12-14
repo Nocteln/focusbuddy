@@ -50,7 +50,6 @@ fun AppNavHost(
 ) {
     val sessionViewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
     val settingsViewModel: SettingsViewModel = viewModel(factory = AppViewModelProvider.Factory)
-    val blockedAppsViewModel: BlockedAppsViewModel = viewModel(factory = AppViewModelProvider.Factory)
 
     NavHost(
         navController = navController,
@@ -108,6 +107,8 @@ fun AppNavHost(
         }
 
         composable(route = NavScreens.BlockedApps.name) {
+            val blockedAppsViewModel: BlockedAppsViewModel = viewModel(factory = AppViewModelProvider.Factory)
+
             BlockedAppsScreen(
                 viewModel = blockedAppsViewModel,
                 onBack = { navController.popBackStack() }

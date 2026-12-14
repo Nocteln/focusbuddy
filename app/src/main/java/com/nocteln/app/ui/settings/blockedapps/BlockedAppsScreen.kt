@@ -82,7 +82,7 @@ private fun BlockedAppRow(
         value = isBlocked,
         onValueChange = { onToggle(it) },
         role = Role.Checkbox
-    ).padding(16.dp).fillMaxWidth().heightIn(min = 56.dp),
+    ).fillMaxWidth().heightIn(min = 56.dp).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label,

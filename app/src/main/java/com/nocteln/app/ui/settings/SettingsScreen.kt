@@ -71,12 +71,12 @@ fun SettingsScreen(
     onOpenBlockedApps: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    distractingAppsCount: Int = 3,                    // TODO: real value from DistractingAppsRepository (step 4c)
     defaultSessionMinutes: Int = DEFAULT_STARTING_MINUTES // TODO: real value once it is saved
 ) {
     val context = LocalContext.current
 
     val buddy by viewModel.buddy.collectAsStateWithLifecycle()
+    val distractingAppsCount by viewModel.blockedAppsCount.collectAsStateWithLifecycle()
 
     var usageGranted by remember { mutableStateOf(hasUsageAccess(context)) }
     var overlayGranted by remember { mutableStateOf(hasOverlayPermission(context)) }
