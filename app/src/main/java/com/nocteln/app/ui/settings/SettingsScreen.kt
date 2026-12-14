@@ -63,6 +63,7 @@ import com.nocteln.app.ui.friction.FrictionViewModel
 import com.nocteln.app.ui.home.DEFAULT_STARTING_MINUTES
 import com.nocteln.app.ui.home.HomeViewModel
 import com.nocteln.app.ui.theme.PlantFocusTheme
+import com.nocteln.app.ui.components.SettingsTopBar
 
 @Composable
 fun SettingsScreen(
@@ -140,7 +141,7 @@ fun SettingsContent(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 20.dp)
     ) {
-        SettingsTopBar(onBack = onBack)
+        SettingsTopBar(onBack = onBack, title = stringResource(R.string.settings_title))
 
         SectionTitle(stringResource(R.string.settings_section_sessions))
         SettingsCard {
@@ -215,24 +216,6 @@ fun SettingsContent(
                 modifier = Modifier
             )
         }
-    }
-}
-
-/** Back arrow + screen title. */
-@Composable
-private fun SettingsTopBar(onBack: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.settings_back),
-                tint = MaterialTheme.colorScheme.primary
-            )
-        }
-        Text(
-            text = stringResource(R.string.settings_title),
-            style = MaterialTheme.typography.titleLarge
-        )
     }
 }
 

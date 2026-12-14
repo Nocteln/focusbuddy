@@ -8,6 +8,7 @@ import com.nocteln.app.ui.home.HomeViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import com.nocteln.app.ui.friction.FrictionViewModel
 import com.nocteln.app.ui.settings.SettingsViewModel
+import com.nocteln.app.ui.settings.blockedapps.BlockedAppsViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
@@ -21,6 +22,13 @@ object AppViewModelProvider {
 
         initializer {
             SettingsViewModel(mainApplication().buddyRepository)
+        }
+
+        initializer {
+            BlockedAppsViewModel(
+                mainApplication().blockedAppsRepository,
+                mainApplication()
+            )
         }
     }
 }
