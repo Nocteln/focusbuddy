@@ -68,6 +68,7 @@ import com.nocteln.app.ui.components.SettingsTopBar
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel,
+    onOpenBlockedApps: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     distractingAppsCount: Int = 3,                    // TODO: real value from DistractingAppsRepository (step 4c)
@@ -102,7 +103,7 @@ fun SettingsScreen(
         overlayGranted = overlayGranted,
         buddyHealth = buddy.health,
         onBack = onBack,
-        onOpenDistractingApps = { /* TODO: screen at step 4c */ },
+        onOpenDistractingApps = onOpenBlockedApps,
         onOpenDefaultDuration = { /* TODO */ },
         onNotifySessionEndChange = { notifySessionEnd = it },
         onVibrateOnDangerChange = { vibrateOnDanger = it },

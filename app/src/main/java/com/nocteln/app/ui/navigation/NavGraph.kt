@@ -25,6 +25,8 @@ import com.nocteln.app.ui.home.HomeScreen
 import com.nocteln.app.ui.home.HomeViewModel
 import com.nocteln.app.ui.settings.SettingsScreen
 import com.nocteln.app.ui.settings.SettingsViewModel
+import com.nocteln.app.ui.settings.blockedapps.BlockedAppsScreen
+import com.nocteln.app.ui.settings.blockedapps.BlockedAppsViewModel
 import com.nocteln.app.ui.shop.ShopScreen
 import com.nocteln.app.ui.stats.StatsScreen
 import kotlin.math.min
@@ -36,7 +38,8 @@ enum class NavScreens(@StringRes val label: Int, val icon: ImageVector?)
     Home(R.string.nav_home, Icons.Default.Home),
     Settings(R.string.nav_settings, Icons.Default.Settings),
     EndSession(R.string.nav_end_session, null),
-    Stats(R.string.nav_stats, null)
+    Stats(R.string.nav_stats, null),
+    BlockedApps(R.string.nav_blocked_apps, null),
 }
 
 
@@ -47,6 +50,7 @@ fun AppNavHost(
 ) {
     val sessionViewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
     val settingsViewModel: SettingsViewModel = viewModel(factory = AppViewModelProvider.Factory)
+    val blockedAppsViewModel: BlockedAppsViewModel = viewModel(factory = AppViewModelProvider.Factory)
 
     NavHost(
         navController = navController,
@@ -76,6 +80,7 @@ fun AppNavHost(
         {
             SettingsScreen(
                 viewModel = settingsViewModel,
+                onOpenBlockedApps = { navController.navigate(NavScreens.BlockedApps.name) },
                 onBack = {navController.popBackStack()}
             )
         }
@@ -99,6 +104,13 @@ fun AppNavHost(
                     sessionViewModel.startSession()
                     navController.popBackStack(NavScreens.Home.name, inclusive = false)
                 }
+            )
+        }
+
+        composable(route = NavScreens.BlockedApps.name) {
+            BlockedAppsScreen(
+                viewModel = blockedAppsViewModel,
+                onBack = { navController.popBackStack() }
             )
         }
     }
