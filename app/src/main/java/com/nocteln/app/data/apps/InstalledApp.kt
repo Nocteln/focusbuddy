@@ -4,10 +4,15 @@ import android.content.Context
 import android.content.Intent
 import android.content.Intent.ACTION_MAIN
 import android.content.Intent.CATEGORY_LAUNCHER
+import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
 
 data class InstalledApp(
     val label: String,
-    val packageName: String
+    val packageName: String,
+    val icon: ImageBitmap
 )
 
 fun getLaunchableApps(context: Context): List<InstalledApp>
@@ -16,16 +21,20 @@ fun getLaunchableApps(context: Context): List<InstalledApp>
 
     val infos = context.packageManager.queryIntentActivities(intent, 0)
 
-    return infos.map { info ->
+    return infos
+        .filter { info ->
+            info.activityInfo.packageName != context.packageName
+        }
+        .distinctBy { info ->
+            info.activityInfo.packageName
+        }
+        .map { info ->
         InstalledApp(
             label = info.loadLabel(context.packageManager).toString(),
-            packageName = info.activityInfo.packageName
+            packageName = info.activityInfo.packageName,
+            icon = info.loadIcon(context.packageManager).toBitmap(96, 96).asImageBitmap()
         )
-    }.filter { app ->
-        app.packageName != context.packageName
-    }.distinctBy { app ->
-        app.packageName
-    }.sortedBy { app ->
+    }   .sortedBy { app ->
         app.label.lowercase()
     }
 }

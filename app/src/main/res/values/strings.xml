@@ -77,6 +77,10 @@
     <string name="settings_permission_enabled">Enabled</string>
     <string name="settings_permission_enable">Enable</string>
     <string name="settings_privacy_note">All your data stays on this phone.</string>
+    <plurals name="blocked_apps_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
 
     <!-- Admin settings (debug) -->
     <string name="settings_section_admin">Admin settings</string>

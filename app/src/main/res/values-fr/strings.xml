@@ -105,4 +105,10 @@
     <string name="notification_channel_monitoring_description">Affichée pendant que FocusBuddy surveille les applis distrayantes</string>
     <string name="notification_monitoring_title">FocusBuddy veille</string>
     <string name="notification_monitoring_text">Ton buddy garde un œil sur les applis distrayantes</string>
+
+    <plurals name="blocked_apps_selected">
+        <item quantity="one">%1$d sélectionnée</item>
+        <item quantity="many">%1$d sélectionnées</item>
+        <item quantity="other">%1$d sélectionnées</item>
+    </plurals>
 </resources>

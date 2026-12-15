@@ -6,7 +6,9 @@ plugins {
 android {
     namespace = "com.nocteln.app"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -52,6 +54,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.datastore:datastore-preferences:1.3.0")
+    implementation(libs.androidx.ui)
 
 
     testImplementation(libs.junit)
